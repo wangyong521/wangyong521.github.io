@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业网银项目带队交付：分工、评审与进度统筹 — Panda Pang</title>
+<meta name="description" content="企业网银项目带队实战：模块拆分与分工、需求沟通、代码评审与进度统筹方法，以及行内转账、账户管理、存款与理财模块的交付经验。">
+<script src="https://aisearch-task.bj.bcebos.com/static/tailwindcss-3.4.17.js"></script>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('pp-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-bar" data-progress></div></div>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="回到首页">
+      <span class="brand-mark">PP</span>
+      <span class="brand-text">
+        <span class="brand-name">Panda Pang</span>
+        <span class="brand-sub">JAVA · 技术笔记</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="primary-menu" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link" href="resume.html">简历</a>
+      <a class="nav-link" href="blog.html" aria-current="page">博客</a>
+    </nav>
+    <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-menu" aria-label="展开导航菜单">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-[20px] h-[20px] shrink-0"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="切换亮暗主题">
+      <svg data-icon-moon width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-[19px] h-[19px] shrink-0"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg data-icon-sun width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-[19px] h-[19px] shrink-0" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap article-head">
+    <div class="eyebrow anim anim-1">协作与交付 · 项目管理</div>
+    <h1 class="article-title anim anim-2">企业网银项目带队交付：分工、评审与进度统筹</h1>
+    <div class="article-meta anim anim-3">
+      <span class="tag-pill">团队协作</span>
+      <span class="tag-pill">项目管理</span>
+      <span class="mono">2026-08-12</span>
+      <span>·</span>
+      <span>约 6 分钟</span>
+    </div>
+  </section>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p>一个人把代码写好，和带着一个小队把系统按时交出去，是两种完全不同的能力。做辽宁振兴银行企业网银那段时间，我从纯研发转向了“既写代码、也管交付”的角色：负责企业网银的设计与开发，带团队实现行内转账、行外转账、账户管理、收款人管理、通知存款、结构性存款、大额存单及理财功能。这篇把当时那套协作方法记下来。</p>
+
+      <h2 id="t1">从写代码到带队：角色差在哪</h2>
+      <p>研发的工作是“把这件事做成”，带队的工作是“让每件事都有人在做、并且做得对”。差别集中在三处：需求要先对齐再拆、任务要能并行而不冲突、进度要能被提前看见。任何一处没做到，问题都会在联调阶段集中爆出来。</p>
+
+      <h2 id="t2">模块拆分与分工</h2>
+      <p>企业网银的功能面很宽，如果按“页面”拆，会拆得很碎且互相依赖；按“业务域”拆则天然内聚。我们最终按业务域分成四组：</p>
+
+      <div class="figure" style="margin:22px 0">
+        <svg viewBox="0 0 900 250" role="img" aria-label="企业网银模块拆分示意：转账、账户、存款产品、理财四组">
+          <defs>
+            <linearGradient id="wbsGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="rgb(var(--brand-rgb))" stop-opacity="0.16"/>
+              <stop offset="1" stop-color="rgb(var(--accent-rgb))" stop-opacity="0.10"/>
+            </linearGradient>
+          </defs>
+          <rect x="350" y="24" width="200" height="50" rx="10" fill="url(#wbsGrad)" stroke="rgb(var(--border-strong))"/>
+          <text x="450" y="55" font-size="14" font-weight="700" text-anchor="middle" fill="rgb(var(--text-strong))">企业网银</text>
+
+          <line x1="450" y1="74" x2="450" y2="102" stroke="rgb(var(--muted-2))" stroke-width="1.6"/>
+          <line x1="120" y1="102" x2="780" y2="102" stroke="rgb(var(--muted-2))" stroke-width="1.6"/>
+          <line x1="120" y1="102" x2="120" y2="126" stroke="rgb(var(--muted-2))" stroke-width="1.6"/>
+          <line x1="340" y1="102" x2="340" y2="126" stroke="rgb(var(--muted-2))" stroke-width="1.6"/>
+          <line x1="560" y1="102" x2="560" y2="126" stroke="rgb(var(--muted-2))" stroke-width="1.6"/>
+          <line x1="780" y1="102" x2="780" y2="126" stroke="rgb(var(--muted-2))" stroke-width="1.6"/>
+
+          <rect x="30" y="128" width="180" height="96" rx="10" fill="rgb(var(--surface-2))" stroke="rgb(var(--border-strong))"/>
+          <text x="120" y="158" font-size="13" font-weight="700" text-anchor="middle" fill="rgb(var(--text-strong))">转账</text>
+          <text x="120" y="182" font-size="11.5" text-anchor="middle" fill="rgb(var(--muted))">行内转账</text>
+          <text x="120" y="202" font-size="11.5" text-anchor="middle" fill="rgb(var(--muted))">行外转账</text>
+
+          <rect x="250" y="128" width="180" height="96" rx="10" fill="rgb(var(--surface-2))" stroke="rgb(var(--border-strong))"/>
+          <text x="340" y="158" font-size="13" font-weight="700" text-anchor="middle" fill="rgb(var(--text-strong))">账户</text>
+          <text x="340" y="182" font-size="11.5" text-anchor="middle" fill="rgb(var(--muted))">账户管理</text>
+          <text x="340" y="202" font-size="11.5" text-anchor="middle" fill="rgb(var(--muted))">收款人管理</text>
+
+          <rect x="470" y="128" width="180" height="96" rx="10" fill="rgb(var(--surface-2))" stroke="rgb(var(--border-strong))"/>
+          <text x="560" y="158" font-size="13" font-weight="700" text-anchor="middle" fill="rgb(var(--text-strong))">存款产品</text>
+          <text x="560" y="182" font-size="11.5" text-anchor="middle" fill="rgb(var(--muted))">通知存款</text>
+          <text x="560" y="202" font-size="11.5" text-anchor="middle" fill="rgb(var(--muted))">结构性存款 · 大额存单</text>
+
+          <rect x="690" y="128" width="180" height="96" rx="10" fill="rgb(var(--surface-2))" stroke="rgb(var(--border-strong))"/>
+          <text x="780" y="158" font-size="13" font-weight="700" text-anchor="middle" fill="rgb(var(--text-strong))">理财</text>
+          <text x="780" y="182" font-size="11.5" text-anchor="middle" fill="rgb(var(--muted))">产品购买</text>
+          <text x="780" y="202" font-size="11.5" text-anchor="middle" fill="rgb(var(--muted))">持仓与交易查询</text>
+        </svg>
+        <figcaption>按业务域拆分：四组模块接口边界清晰，可并行开发</figcaption>
+      </div>
+
+      <p>分组的原则是<strong>让每组都有独立的接口边界</strong>：转账组只依赖账户查询与扣款原子服务，存款产品组只依赖产品平台的接口合约。边界清楚，四个人才能真并行，而不是排成一队互相等。</p>
+
+      <h2 id="t3">需求沟通：先对齐，再动手</h2>
+      <p>银行项目的需求方经常用业务语言描述，研发一上手就容易理解偏差。我的做法是：需求评审会上当场把“业务描述”翻译成“接口契约 + 异常场景”，并且必须得到产品确认。特别是转账这类有金额、有限额、有风控的模块，异常分支比主流程还长——限额超限、收款账户校验失败、风控拦截，每一种都要有明确的处理与提示。</p>
+
+      <h2 id="t4">代码评审与提交检查</h2>
+      <p>带团队时我把“提交检查”当作质量闸门，而不是形式：</p>
+      <ul>
+        <li><strong>先看接口，再看实现</strong>：接口签名与错误码不符合契约的，直接打回，不进入实现评审。</li>
+        <li><strong>异常路径必须显式</strong>：捕获后必须记录关键上下文并返回统一错误码，不允许“吞异常”。</li>
+        <li><strong>关键路径必须有日志</strong>：转账、扣款、下单这类操作，日志要能还原一笔交易的完整调用链。</li>
+      </ul>
+      <p>对于 BUG 修改，我要求提交说明里写清“复现条件 + 根因 + 修改点”，否则同类问题还会再犯。</p>
+
+      <h2 id="t5">例会与进度统筹</h2>
+      <p>进度管理靠“可视化 + 提前预警”，而不是靠催。每天一次短例会，只回答三个问题：昨天完成了什么、今天要做什么、有什么卡点。卡点当场指派责任人，超过一个工作日未解决的升级处理。</p>
+      <p>我更看重的是<strong>把联调依赖提前拉出来排期</strong>。企业网银的很多问题不在本组内，而在跨系统接口上；如果不提前锁定对方联调窗口，自己的进度再准也会被别人的排期拖住。</p>
+
+      <h2 id="t6">复盘</h2>
+      <div class="callout">
+        <b>三条带队经验</b>：① 按业务域拆模块、按接口边界分人，才能真并行；② 需求评审必须产出接口契约与异常清单，并当场确认；③ 例会的价值在暴露卡点，不在汇报进度。
+      </div>
+      <p>项目使用的技术栈包括 Spring Boot、Apollo、RocketMQ、Spring Cloud、Swagger、Zookeeper、Nacos、MyBatis、Dubbo、Redis、Gateway、COLA，以及 Oracle 与 MySQL。技术选型再统一，也只是把“协作的地基”铺好；真正决定交付质量的，还是需求和边界有没有被讲清楚。</p>
+
+      <p style="margin-top:30px"><a class="read-more" href="blog.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="w-[15px] h-[15px] shrink-0" style="transform:rotate(180deg)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        返回文章列表
+      </a></p>
+    </article>
+
+    <aside class="toc" data-toc aria-label="文章目录">
+      <h5>本文目录</h5>
+      <a href="#t1">从写代码到带队</a>
+      <a href="#t2">模块拆分与分工</a>
+      <a href="#t3">需求沟通</a>
+      <a href="#t4">代码评审与提交检查</a>
+      <a href="#t5">例会与进度统筹</a>
+      <a href="#t6">复盘</a>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand">
+        <span class="brand-mark">PP</span>
+        <span class="brand-text">
+          <span class="brand-name">Panda Pang · 技术笔记</span>
+          <span class="brand-sub">Java 开发工程师 · 银行核心与零售系统</span>
+        </span>
+      </div>
+      <p class="footer-note" style="margin-top:12px">© <span data-year>2026</span> Panda Pang · 文章仅代表个人实践与观点。</p>
+    </div>
+    <div class="social-row">
+      <a class="social-link" href="https://github.com/wangyong521" aria-label="GitHub 主页" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" class="w-[19px] h-[19px] shrink-0"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .6 1.5 2.1 1.5 4.2l-.1 1.6c-2.7.5-3.3-1.1-3.3-1.1-.4-1-1.1-1.3-1.1-1.3-.9-.6.1-.6.1-.6 1 .1.6.9 1.5 2.4 1.5 3l-.1 1.9c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <a class="social-link" href="mailto:18560658735@163.com" aria-label="发送邮件">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="w-[19px] h-[19px] shrink-0"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></svg>
+      </a>
+      <a class="social-link" href="blog.html" aria-label="浏览全部文章">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" class="w-[19px] h-[19px] shrink-0"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" data-to-top aria-label="回到顶部">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="w-[19px] h-[19px] shrink-0"><path d="M12 20V6M6 12l6-6 6 6"/></svg>
+</button>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
