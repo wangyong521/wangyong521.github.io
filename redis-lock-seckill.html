@@ -5,9 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>高并发抢购：Redis 分布式锁与防超卖的落地 — Panda Pang</title>
 <meta name="description" content="Redis 分布式锁实战：锁的三个基本要求、Lua 原子扣减与队列异步落库、锁的正确边界，以及抢购防超卖的常见反例。">
+<link rel="canonical" href="https://wangyong521.github.io/redis-lock-seckill.html">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<meta name="theme-color" content="#3558d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Panda Pang · 技术笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="高并发抢购：Redis 分布式锁与防超卖的落地 — Panda Pang">
+<meta property="og:description" content="Redis 分布式锁实战：锁的三个基本要求、Lua 原子扣减与队列异步落库、锁的正确边界，以及抢购防超卖的常见反例。">
+<meta property="og:url" content="https://wangyong521.github.io/redis-lock-seckill.html">
+<meta property="og:image" content="https://wangyong521.github.io/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Panda Pang · Java 开发工程师">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="高并发抢购：Redis 分布式锁与防超卖的落地 — Panda Pang">
+<meta name="twitter:description" content="Redis 分布式锁实战：锁的三个基本要求、Lua 原子扣减与队列异步落库、锁的正确边界，以及抢购防超卖的常见反例。">
+<meta name="twitter:image" content="https://wangyong521.github.io/assets/img/og-cover.png">
+<link rel="preconnect" href="https://aisearch-task.bj.bcebos.com" crossorigin>
 <script src="https://aisearch-task.bj.bcebos.com/static/tailwindcss-3.4.17.js"></script>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>(function(){try{var t=localStorage.getItem('pp-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "高并发抢购：Redis 分布式锁与防超卖的落地",
+  "description": "Redis 分布式锁实战：锁的三个基本要求、Lua 原子扣减与队列异步落库、锁的正确边界，以及抢购防超卖的常见反例。",
+  "datePublished": "2026-09-05",
+  "author": {
+    "@type": "Person",
+    "name": "Panda Pang"
+  },
+  "mainEntityOfPage": "https://wangyong521.github.io/redis-lock-seckill.html",
+  "image": "https://wangyong521.github.io/assets/img/og-cover.png",
+  "publisher": {
+    "@type": "Person",
+    "name": "Panda Pang"
+  }
+}
+</script>
 </head>
 <body>
 

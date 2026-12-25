@@ -13,9 +13,15 @@ personal-site/
 ├── channel-middle-platform.html      文章：渠道中台：功能服务与原子服务
 ├── redis-lock-seckill.html           文章：Redis 分布式锁与防超卖
 ├── enterprise-ebank-team.html        文章：企业网银项目带队交付
+├── 404.html                          自定义错误页（GitHub Pages 自动识别）
+├── robots.txt                        搜索引擎抓取规则
+├── sitemap.xml                       站点地图，便于搜索引擎收录
 └── assets/
     ├── css/site.css                  全站样式（含亮/暗两套配色）
-    └── js/site.js                    主题切换、导航、筛选、阅读进度、目录高亮
+    ├── js/site.js                    主题切换、导航、筛选、阅读进度、目录高亮
+    └── img/
+        ├── favicon.svg               站点图标（PP 字样）
+        └── og-cover.png              社交分享封面（1200×630）
 ```
 
 > 所有页面与 `assets` 位于同一目录，直接整体上传即可，无需改动页面间的相对链接。
