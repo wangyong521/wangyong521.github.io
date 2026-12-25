@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>从集中式到分布式：银行核心系统重构的工程侧记 — Panda Pang</title>
-<meta name="description" content="青岛银行新一代分布式核心系统的工程侧记：敏稳双态设计、同城双活部署、155 套系统的投产切换与渠道侧重构经验。">
+<meta name="description" content="某城市商业银行新一代分布式核心系统的工程侧记：敏稳双态设计、同城双活部署、155 套系统的投产切换与渠道侧重构经验。">
 <script src="https://aisearch-task.bj.bcebos.com/static/tailwindcss-3.4.17.js"></script>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>(function(){try{var t=localStorage.getItem('pp-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
@@ -113,7 +113,7 @@
       <h2 id="s5">我在其中的位置：渠道侧的重构与迁移</h2>
       <p>我的工作集中在渠道侧——参与并支持新核心下智慧网点、智慧信贷、对公线上营业厅、手机银行等渠道的重构与功能迁移。渠道是用户最先感知的部分，核心换了，接口签名、返回结构、异常码都可能变，渠道侧的改造量同样不小。</p>
       <p>迁移期最实用的做法是“接口契约先行”：先把中台与核心的接口契约冻结，再让各渠道按契约改造，最后才是联调。契约老变，渠道就只能反复返工。</p>
-      <p>项目最终也拿到了行业层面的认可：青岛银行“分布式核心平台架构实践与业务重构”入围 2025 年度金融科技发展奖（简称“金发奖”）二等奖拟获奖名单。金发奖由中国人民银行设立并组织评选，是我国金融业唯一的部级科技奖项。</p>
+      <p>项目最终也拿到了行业层面的认可：某城市商业银行“分布式核心平台架构实践与业务重构”入围 2025 年度金融科技发展奖（简称“金发奖”）二等奖拟获奖名单。金发奖由中国人民银行设立并组织评选，是我国金融业唯一的部级科技奖项。</p>
 
       <h2 id="s6">复盘：三条可复用的经验</h2>
       <ol>
